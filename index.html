@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawfix: dog behavior plans</title>
+<meta name="claude:search" content="Pawfix is a free mobile dog training app with step-by-step plans for leash reactivity, separation anxiety, barking and the first 30 days with a puppy. You tick off steps and track progress. A one-time purchase removes ads and unlocks extra plans. Similar to a dog training guide or puppy checklist app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f7f4;--fg:#10302a;--mut:#58736b;--card:#fff;--bd:#d5e5de;--ball:#ffc21a;--onball:#10302a;--teal:#1f8f80;--ok:#1f8f80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f1c;--fg:#e8f4ef;--mut:#93b0a7;--card:#16302b;--bd:#244740;--teal:#4cc4b3;--ok:#4cc4b3}}
+:root[data-theme="dark"]{--bg:#0e1f1c;--fg:#e8f4ef;--mut:#93b0a7;--card:#16302b;--bd:#244740;--teal:#4cc4b3;--ok:#4cc4b3}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+.native main{padding-bottom:90px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:2.1rem;font-weight:800}
+h2{font-size:1.6rem;font-weight:800}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:.4em 0}
+.mut{color:var(--mut)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem}
+.ball{width:26px;height:26px;border-radius:50%;background:var(--ball);position:relative;overflow:hidden;flex:none}
+.ball:before,.ball:after{content:"";position:absolute;width:30px;height:30px;border:2px solid #fff;border-radius:50%;opacity:.85}
+.ball:before{left:-20px;top:-3px}.ball:after{right:-20px;top:-3px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pill{background:var(--ball);color:var(--onball);font-weight:700;border-radius:99px;padding:8px 14px;font-size:.9rem}
+.pro-tag{background:var(--teal);color:#fff;border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.hero{margin:18px 0 20px}
+.hero p{font-size:1.05rem;max-width:38ch}
+.grid{display:grid;gap:12px}
+.tile{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--bd);border-radius:20px;padding:16px}
+.tile .em{font-size:1.9rem;width:54px;height:54px;border-radius:16px;background:var(--bg);display:grid;place-items:center;flex:none}
+.tile .tx{flex:1;min-width:0}
+.tile small{color:var(--mut);display:block}
+.bar{height:7px;background:var(--bd);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ball);border-radius:9px;transition:width .3s}
+.lock{font-size:1.1rem}
+.ad{margin:22px 0 0;border:1.5px dashed var(--bd);border-radius:14px;padding:14px;text-align:center;color:var(--mut);font-size:.9rem}
+.back{background:none;color:var(--teal);font-weight:700;padding:6px 0;margin-bottom:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px;width:100%;text-align:left}
+.step .chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--teal);flex:none;display:grid;place-items:center;font-weight:800;color:transparent;margin-top:1px}
+.step[aria-pressed="true"] .chk{background:var(--ok);color:#fff}
+.step[aria-pressed="true"] b{text-decoration:line-through;opacity:.6}
+.step span{display:block;color:var(--mut);font-size:.95rem}
+.note{background:var(--card);border-left:5px solid var(--ball);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:.93rem}
+.sheet{background:var(--card);border:1.5px solid var(--bd);border-radius:20px;padding:20px;margin-top:16px}
+.sheet ul{padding-left:20px;margin:10px 0}
+.cta{display:block;width:100%;background:var(--ball);color:var(--onball);font-weight:800;border-radius:14px;padding:14px;margin-top:12px;font-size:1rem}
+.ghost{background:none;color:var(--mut);width:100%;padding:12px;margin-top:4px}
+.foot{margin-top:28px;font-size:.82rem;color:var(--mut)}
+.foot button{background:none;color:var(--mut);text-decoration:underline;padding:0;font-size:.82rem}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="monetization.js"></script>
+<script>
+const PLANS=[
+{id:"leash",e:"🦮",t:"Lunging and barking on walks",d:"For dogs that react to other dogs or people",steps:[
+["Find the trigger distance","Walk toward a calm spot where you can see other dogs far off. Stop at the distance where your dog notices them but can still take a treat. That’s where you start."],
+["Mark calm looks","When your dog looks at a trigger without barking, say “yes” and give a treat right away. Use small, tasty treats you only use on walks."],
+["Turn away early","If your dog stiffens or stares, calmly do a U-turn and walk off before the outburst. Leaving early is not failing."],
+["Keep sessions short","Do 5 to 10 minutes, a few times a week, somewhere quiet. Stop while it’s still going well."],
+["Close the gap slowly","After several calm sessions, move a few steps closer. If your dog reacts, go back to the last distance that worked."],
+["Drop the leash tension","Keep the leash loose and your voice calm. Yelling or yanking tells your dog the trigger really is bad news."]],
+note:"Growling, snapping or any bite risk is a job for a certified trainer or veterinary behaviorist, not a DIY plan."},
+{id:"alone",e:"🏠",t:"Panic when left alone",d:"Whining, destroying things, accidents when you leave",steps:[
+["Rule out health causes","Book a vet check if the distress is intense, or if your dog hurts itself or has sudden accidents."],
+["Film a short absence","Set up a camera and leave for a few minutes. Note the exact moment stress starts so you know where to begin."],
+["Practice tiny absences","Step out for a few seconds, return before your dog panics, and stay calm. Add time slowly, only when your dog stays relaxed."],
+["Make leaving boring","Skip long goodbyes and big greetings. Wait until your dog settles before you say hello."],
+["Give a long-lasting chew","Offer a stuffed toy or lick mat only when you leave, so it becomes a signal of good things."],
+["Never punish the mess","Clean up quietly. Punishment adds fear and makes the anxiety worse."]],
+note:"True separation anxiety often needs a vet or a trainer who specializes in it. Ask about it if progress stalls after a few weeks."},
+{id:"barking",e:"📣",t:"Too much barking",d:"At the window, the door or for attention",steps:[
+["Find what it’s for","Note when it happens: boredom, alerting, fear or attention. The fix depends on the reason."],
+["Add exercise and brain games","A sniff walk, a food puzzle or a short training session before quiet time can cut barking a lot."],
+["Block the trigger","Close the curtains or use window film so your dog can’t practice barking at passers-by."],
+["Reward quiet","When your dog stops barking, even for a moment, say “yes” and treat. Slowly make the quiet last longer."],
+["Teach a calm greeting","For doorbell barking, toss treats on a mat and ask for a settle there instead of rushing the door."],
+["Stay calm","Shouting sounds like you’re barking too. Use a flat, quiet voice and reward what you want."]],
+note:"Sudden new barking can be pain, hearing loss or confusion in older dogs. Check with your vet."},
+{id:"puppy",e:"🐶",t:"First 30 days with a puppy",d:"A simple week-by-week routine",steps:[
+["Week 1: set the routine","Pick a sleep spot, feeding times and a potty spot. Take your puppy out after waking, eating and playing."],
+["Week 1: book the vet","Schedule a first checkup and ask which vaccines to get and when it’s safe to meet other dogs."],
+["Week 2: name and focus","Say your puppy’s name, then reward eye contact. Add “sit” using a treat lure."],
+["Week 2: chew swaps","Trade a chewed item for a toy and a treat. Keep shoes and cables out of reach."],
+["Week 3: gentle exposure","Introduce new sounds, surfaces and people at a distance, always with treats. Keep it calm and short."],
+["Week 4: alone practice","Build up from a minute alone in a safe space with a chew. Add time slowly."]],
+note:"Puppy blues are common. Tired and overwhelmed is normal, so ask for help from friends or your vet."},
+{id:"potty",e:"🚽",t:"Potty training that sticks",d:"A schedule, signals and what to do after accidents",pro:1,steps:[
+["Use a fixed schedule","Out first thing, after meals, naps and play, and before bed. Young puppies need many trips."],
+["Go with them","Stay at the potty spot, stay boring, and reward right after they finish."],
+["Learn the signals","Sniffing in circles, pacing and sudden stops mean go now. Don’t wait for a pee-dance."],
+["Clean with an enzyme cleaner","Regular cleaners leave a scent that pulls your dog back to the same spot."],
+["Handle accidents calmly","Interrupt gently if you catch it, take them out, and skip the scolding."],
+["Stretch the gaps","When you have a week with no accidents, add 30 minutes between trips."]],
+note:"Lots of accidents in a dog that was trained, or constant drinking and peeing, should be checked by a vet."},
+{id:"chewing",e:"🦴",t:"Stop destructive chewing",d:"Save your shoes and furniture",pro:1,steps:[
+["Puppy-proof the space","Put away shoes, cables and anything valuable. Management comes before training."],
+["Offer better options","Rotate safe chews and toys so there’s always something fresh and interesting."],
+["Swap, don’t snatch","Trade the wrong item for a treat and a toy. Snatching teaches your dog to guard it."],
+["Spend energy first","A walk and a short training game before alone time reduces boredom chewing."],
+["Use a safe zone","Use a crate or pen with a chew when you can’t supervise."],
+["Track the pattern","If chewing happens only when you’re gone, check the separation plan too."]],
+note:"Swallowing non-food items is an emergency. Call your vet right away."}
+];
+const $=s=>document.querySelector(s),app=$("#app");
+let st={done:{},pro:false};
+const store={get(){try{const v=localStorage.getItem("pawfix");if(v)st=Object.assign(st,JSON.parse(v))}catch(e){}},set(){try{localStorage.setItem("pawfix",JSON.stringify(st))}catch(e){}}};
+store.get();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const adBox=()=>st.pro||Monet.native?"":`<div class="ad">Ad space: a banner ad shows here in the free version</div>`;
+const prog=p=>{const n=(st.done[p.id]||[]).length;return[n,p.steps.length,Math.round(n/p.steps.length*100)]};
+function home(){
+ app.innerHTML=`<div class="top"><div class="brand"><span class="ball"></span>Pawfix</div>${st.pro?`<span class="pro-tag">Pro</span>`:`<button class="pill" data-go="pro">Remove ads</button>`}</div>
+ <div class="hero"><h1>Fix the habit, one small step at a time</h1><p class="mut">Pick the problem. Follow the plan. Tick off steps as you go.</p></div>
+ <div class="grid">${PLANS.map(p=>{const[n,t,pc]=prog(p),lock=p.pro&&!st.pro;return`<button class="tile" data-go="${lock?"pro":p.id}"><span class="em">${p.e}</span><span class="tx"><h3>${p.t}</h3><small>${p.d}</small><span class="bar"><i style="width:${pc}%"></i></span></span>${lock?`<span class="lock" aria-label="Pro plan">🔒</span>`:`<small>${n}/${t}</small>`}</button>`}).join("")}</div>
+ ${adBox()}
+ <p class="foot">Pawfix gives general training guidance and is not veterinary advice. For aggression or sudden changes in behavior, see your vet or a certified trainer.</p>`;
+}
+function plan(id){
+ const p=PLANS.find(x=>x.id===id);if(!p)return home();
+ const d=st.done[id]||[],[n,t]=prog(p);
+ app.innerHTML=`<button class="back" data-go="">‹ All plans</button>
+ <h2>${p.e} ${p.t}</h2><p class="mut">${n} of ${t} steps done</p><div class="bar"><i style="width:${Math.round(n/t*100)}%"></i></div>
+ ${p.steps.map((s,i)=>`<button class="step" data-step="${i}" aria-pressed="${d.includes(i)}"><span class="chk">✓</span><span><b>${esc(s[0])}</b><span>${esc(s[1])}</span></span></button>`).join("")}
+ <div class="note">${esc(p.note)}</div>${adBox()}`;
+}
+function pro(){
+ app.innerHTML=`<button class="back" data-go="">‹ Back</button><h2>Go Pro</h2>
+ <div class="sheet"><p>Pay once. Keep it forever.</p><ul><li>No ads</li><li>Potty training and chewing plans</li><li>Every future plan we add</li></ul>
+ <button class="cta" data-buy="1">Unlock Pro${Monet.native?"":" (demo)"}</button>${Monet.native?`<button class="ghost" data-restore="1">Restore purchase</button>`:""}<button class="ghost" data-go="">Not now</button>
+ ${Monet.native?"":`<p class="foot">This is a demo build. In the real store app, this button opens the Google Play payment sheet.</p>`}</div>
+ ${st.pro&&!Monet.native?`<p class="foot"><button data-reset="1">Switch back to free (demo)</button></p>`:""}`;
+}
+function route(){const h=location.hash.slice(1);h==="pro"?pro():h?plan(h):home();window.scrollTo(0,0)}
+app.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]"),s=e.target.closest("[data-step]"),b=e.target.closest("[data-buy]"),r=e.target.closest("[data-reset]");
+ if(g){location.hash=g.dataset.go;if(!g.dataset.go&&!location.hash)route();return}
+ if(s){const id=location.hash.slice(1),i=+s.dataset.step,d=st.done[id]=st.done[id]||[];const k=d.indexOf(i);k>-1?d.splice(k,1):d.push(i);store.set();plan(id);return}
+ if(e.target.closest("[data-restore]")){Monet.restore().then(ok=>{if(ok){st.pro=true;store.set();Monet.hideAds();location.hash="";route()}});return}
+ if(b){Monet.buy().then(ok=>{if(ok){st.pro=true;store.set();Monet.hideAds();location.hash="";route()}});return}
+ if(r){st.pro=false;store.set();route()}
+});
+addEventListener("hashchange",route);route();
+Monet.init(()=>st.pro).then(p=>{if(p&&!st.pro){st.pro=true;store.set();route()}});
+</script>
+</body>
+</html>
