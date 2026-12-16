@@ -1,0 +1,52 @@
+name: Build Pawfix Android app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Arrange files
+        run: |
+          if [ ! -d www ]; then
+            mkdir www
+            mv index.html monetization.js www/
+          fi
+
+      - run: npm install
+      - run: npx cap add android
+
+      - name: Add AdMob app ID to the manifest
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          TAG="<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/>"
+          sed -i "s#</application>#$TAG</application>#" "$MANIFEST"
+
+      - run: npx cap sync android
+
+      - name: Build test APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pawfix-test-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
